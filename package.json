@@ -1,0 +1,21 @@
+{
+  "name": "mermaid-lightbox",
+  "version": "1.0.0",
+  "description": "Mermaid View by MonoMind — Lightweight Obsidian lightbox for zooming and panning Mermaid diagrams.",
+  "main": "main.js",
+  "license": "GPL-3.0-or-later",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/monomind-ai-lab/mermaid-lightbox.git"
+  },
+  "author": "MonoMind",
+  "keywords": [
+    "obsidian",
+    "obsidian-plugin",
+    "mermaid",
+    "lightbox",
+    "diagram",
+    "zoom",
+    "pan"
+  ]
+}

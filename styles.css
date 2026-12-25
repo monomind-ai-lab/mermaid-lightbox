@@ -1,0 +1,237 @@
+/*
+ * Mermaid View by MonoMind (mermaid-lightbox)
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+/* Inline expand button (top-left of .mermaid so it never overlaps Pele zoom or Edit button) */
+.mermaid.mm-mlb-enhanced {
+  position: relative;
+}
+
+.mm-mlb-expand-btn {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 12;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  margin: 0;
+
+  border-radius: var(--radius-s, 6px);
+  border: 1px solid var(--background-modifier-border);
+  background-color: var(--background-primary);
+  color: var(--text-muted);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity 140ms ease, color 120ms ease, background-color 120ms ease, border-color 120ms ease;
+}
+
+.mermaid.mm-mlb-enhanced:hover .mm-mlb-expand-btn,
+.mm-mlb-expand-btn:focus-visible,
+.is-mobile .mm-mlb-expand-btn {
+  opacity: 1;
+}
+
+.mm-mlb-expand-btn:hover {
+  color: var(--text-normal);
+  background-color: var(--background-modifier-hover);
+  border-color: var(--background-modifier-border-hover);
+}
+
+.mm-mlb-expand-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* Lightbox modal container & backdrop */
+.mm-mlb-modal-container .modal-bg {
+  background-color: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(6px);
+}
+
+body.theme-light .mm-mlb-modal-container .modal-bg {
+  background-color: rgba(0, 0, 0, 0.48);
+}
+
+.modal.mm-mlb-modal {
+  width: min(94vw, 1700px);
+  max-width: 94vw;
+  height: 88vh;
+  max-height: 88vh;
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-l, 12px);
+  border: 1px solid var(--background-modifier-border-hover);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+  background-color: var(--background-primary);
+}
+
+body.theme-dark .modal.mm-mlb-modal {
+  background-color: #18181b;
+}
+
+body.theme-light .modal.mm-mlb-modal {
+  background-color: #fafafa;
+}
+
+/* Hide Obsidian's default floating modal X button since our toolbar has its own */
+.modal.mm-mlb-modal > .modal-close-button {
+  display: none;
+}
+
+.mm-mlb-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+}
+
+/* Top toolbar */
+.mm-mlb-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  background-color: var(--background-secondary);
+  flex-shrink: 0;
+  z-index: 5;
+  user-select: none;
+}
+
+.mm-mlb-title-group {
+  margin-right: auto;
+  border: none !important;
+  background: transparent !important;
+}
+
+.mm-mlb-title {
+  font-size: var(--font-ui-small, 13px);
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.01em;
+}
+
+.mm-mlb-toolbar-group {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--radius-s, 6px);
+  border: 1px solid var(--background-modifier-border);
+  background-color: var(--background-primary);
+  overflow: hidden;
+}
+
+.mm-mlb-btn,
+.mm-mlb-zoom-readout {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  margin: 0;
+  padding: 0 8px;
+  border: none;
+  border-right: 1px solid var(--background-modifier-border);
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 500;
+  box-shadow: none;
+  cursor: pointer;
+  transition: background-color 110ms ease, color 110ms ease;
+}
+
+.mm-mlb-btn {
+  min-width: 30px;
+  padding: 0 7px;
+}
+
+.mm-mlb-btn:last-child,
+.mm-mlb-zoom-readout:last-child {
+  border-right: none;
+}
+
+.mm-mlb-btn:hover,
+.mm-mlb-zoom-readout:hover {
+  background-color: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.mm-mlb-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.mm-mlb-zoom-readout {
+  min-width: 52px;
+  font-family: var(--font-monospace);
+  font-variant-numeric: tabular-nums;
+}
+
+.mm-mlb-btn-text {
+  font-family: var(--font-monospace);
+  font-size: 11px;
+  padding: 0 9px;
+}
+
+/* Pan/zoom stage */
+.mm-mlb-stage {
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.mm-mlb-stage.is-panning {
+  cursor: grabbing;
+}
+
+.mm-mlb-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.mm-mlb-canvas > svg {
+  display: block;
+  max-width: none !important;
+  max-height: none !important;
+}
+
+/* Subtle bottom-right hint */
+.mm-mlb-hint {
+  position: absolute;
+  right: 14px;
+  bottom: 10px;
+  padding: 4px 10px;
+  border-radius: var(--radius-s, 6px);
+  background-color: color-mix(in srgb, var(--background-secondary) 82%, transparent);
+  border: 1px solid var(--background-modifier-border);
+  font-size: 11px;
+  color: var(--text-muted);
+  pointer-events: none;
+  user-select: none;
+  z-index: 4;
+}
