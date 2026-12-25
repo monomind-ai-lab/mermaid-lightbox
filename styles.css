@@ -1,7 +1,4 @@
-/*
- * Mermaid View by MonoMind (mermaid-lightbox)
- * SPDX-License-Identifier: GPL-3.0-or-later
- */
+/* Mermaid View by Monomind. Copyright (C) 2026 Monomind. GPL-3.0 with a section 7(b) attribution term; see NOTICE. */
 
 /* Inline expand button (top-left of .mermaid so it never overlaps Pele zoom or Edit button) */
 .mermaid.mm-mlb-enhanced {

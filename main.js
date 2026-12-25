@@ -1,25 +1,8 @@
-/*
- * Mermaid View by MonoMind (mermaid-lightbox)
- * Copyright (C) 2026 MonoMind
- * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <https://www.gnu.org/licenses/>.
- */
+/* Mermaid View by Monomind. Copyright (C) 2026 Monomind. GPL-3.0 with a section 7(b) attribution term; see NOTICE. */
 
 "use strict";
 
-const { Plugin, Modal, setIcon } = require("obsidian");
+const { Plugin, Modal, PluginSettingTab, Setting, setIcon } = require("obsidian");
 
 const MIN_SCALE = 0.1;
 const MAX_SCALE = 10;
@@ -128,7 +111,7 @@ class MermaidLightboxModal extends Modal {
     const toolbar = contentEl.createDiv({ cls: "mm-mlb-toolbar" });
 
     const leftGroup = toolbar.createDiv({ cls: "mm-mlb-toolbar-group mm-mlb-title-group" });
-    leftGroup.createSpan({ cls: "mm-mlb-title", text: "Mermaid View" });
+    leftGroup.createSpan({ cls: "mm-mlb-title", text: "Mermaid View by Monomind" });
 
     const zoomGroup = toolbar.createDiv({ cls: "mm-mlb-toolbar-group" });
 
@@ -420,10 +403,43 @@ class MermaidLightboxModal extends Modal {
   }
 }
 
-class MermaidViewByMonoMindPlugin extends Plugin {
+class MermaidLightboxSettingTab extends PluginSettingTab {
+  constructor(app, plugin) {
+    super(app, plugin);
+    this.plugin = plugin;
+  }
+
+  display() {
+    const { containerEl } = this;
+    containerEl.empty();
+
+    new Setting(containerEl).setName("Controls").setHeading();
+    new Setting(containerEl)
+      .setName("Opening the lightbox")
+      .setDesc(
+        "Click the top-left expand button on any Mermaid diagram, or double-click the diagram in Live Preview or Reading View."
+      );
+    new Setting(containerEl)
+      .setName("Navigation")
+      .setDesc(
+        "Drag to pan, scroll or pinch to zoom toward the cursor, use + / − / 0 / 1 or arrow keys, and press Esc or click outside to close."
+      );
+
+    new Setting(containerEl).setName("About").setHeading();
+    new Setting(containerEl)
+      .setName("Mermaid View by Monomind")
+      .setDesc(
+        "Copyright \u00A9 2026 Monomind. Free software under the GNU General Public License, version 3, with no warranty. You may share and change it under that license. Copies and modified versions must keep this credit to Monomind."
+      );
+  }
+}
+
+class MermaidViewByMonomindPlugin extends Plugin {
   async onload() {
     this._origViewBoxes = new WeakMap();
     this._activeModal = null;
+
+    this.addSettingTab(new MermaidLightboxSettingTab(this.app, this));
 
     // Attach to diagrams rendered via MarkdownPostProcessor (Reading View & embeds)
     this.registerMarkdownPostProcessor((el) => {
@@ -536,4 +552,4 @@ class MermaidViewByMonoMindPlugin extends Plugin {
   }
 }
 
-module.exports = MermaidViewByMonoMindPlugin;
+module.exports = MermaidViewByMonomindPlugin;

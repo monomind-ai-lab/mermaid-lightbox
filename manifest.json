@@ -1,10 +1,10 @@
 {
   "id": "mermaid-lightbox",
-  "name": "Mermaid View by MonoMind",
-  "version": "1.0.0",
+  "name": "Mermaid View by Monomind",
+  "version": "1.0.1",
   "minAppVersion": "1.6.0",
   "description": "Lightweight Mermaid diagram lightbox with zoom buttons, keyboard shortcuts (+/-/0/Esc), wheel zoom, and drag-to-pan.",
-  "author": "MonoMind",
+  "author": "Monomind",
   "authorUrl": "https://github.com/monomind-ai-lab",
   "isDesktopOnly": false
 }
