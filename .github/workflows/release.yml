@@ -1,0 +1,76 @@
+name: Release
+
+# Attests the repo-root plugin artifacts and publishes a GitHub release with exactly
+# main.js, manifest.json, and styles.css.
+# Triggered by pushing a semver tag matching manifest.json (e.g. 1.1.2, without a "v" prefix).
+on:
+  push:
+    tags:
+      - "[0-9]*.[0-9]*.[0-9]*"
+
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write # create the GitHub release
+      id-token: write # sign the Sigstore provenance attestation
+      attestations: write # store the attestation via GitHub Attestations API
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Verify tag, manifest, and artifacts
+        id: version
+        run: |
+          if ! [[ "$GITHUB_REF_NAME" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Tag '$GITHUB_REF_NAME' must follow x.y.z semver without a 'v' prefix."
+            exit 1
+          fi
+
+          version=$(node -p 'require("./manifest.json").version')
+          if [ "$GITHUB_REF_NAME" != "$version" ]; then
+            echo "::error::Tag is $GITHUB_REF_NAME, but manifest.json says $version. Obsidian requires them to match."
+            exit 1
+          fi
+
+          pkg_version=$(node -p 'require("./package.json").version')
+          if [ "$pkg_version" != "$version" ]; then
+            echo "::error::package.json ($pkg_version) and manifest.json ($version) versions do not match."
+            exit 1
+          fi
+
+          for f in main.js manifest.json styles.css; do
+            if [ ! -f "$f" ]; then
+              echo "::error::Required release artifact missing: $f"
+              exit 1
+            fi
+          done
+
+          node --check main.js
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Attest release artifacts
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: |
+            main.js
+            manifest.json
+            styles.css
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          gh release create "$VERSION" main.js manifest.json styles.css \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "$VERSION" \
+            --generate-notes
