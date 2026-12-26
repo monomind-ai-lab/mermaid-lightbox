@@ -1,4 +1,4 @@
-![Mermaid Lightbox — See the whole diagram.](assets/cover.jpg)
+![Mermaid Lightbox — See the whole diagram.](assets/cover.png)
 
 # Mermaid Lightbox
 
