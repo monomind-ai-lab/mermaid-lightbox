@@ -1,10 +1,10 @@
-![Mermaid Lightbox — See the whole diagram.](assets/cover.png)
+![Mermaid Lightbox — See the whole diagram.](assets/cover.jpg)
 
 # Mermaid Lightbox
 
 A lightweight, zero-dependency Obsidian plugin that opens any Mermaid diagram in an interactive lightbox with zoom controls, keyboard shortcuts, wheel/pinch zoom, and click-and-drag panning.
 
-Made by **Monomind**. Free and open source.
+Made by [Monomind](https://monomind.one). Free and open source.
 
 ## Features
 
@@ -47,6 +47,12 @@ If you build on this project, please also name Monomind and link to this reposit
 ## Thanks
 
 To [beautiful-mermaid](https://github.com/lukilabs/beautiful-mermaid) by lukilabs for the Zinc Light / Zinc Dark Mermaid color palette ported into the optional built-in theme.
+
+## More from Monomind
+
+Browse more Obsidian plugins from Monomind at [obsidian.monomind.one](https://obsidian.monomind.one), or visit the site at [monomind.one](https://monomind.one).
+
+
 
 
 
