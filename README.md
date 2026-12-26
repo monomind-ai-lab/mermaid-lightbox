@@ -1,6 +1,6 @@
-![Mermaid View by Monomind — See the whole diagram.](assets/cover.jpg)
+![Mermaid Lightbox — See the whole diagram.](assets/cover.jpg)
 
-# Mermaid View by Monomind
+# Mermaid Lightbox
 
 A lightweight, zero-dependency Obsidian plugin that opens any Mermaid diagram in an interactive lightbox with zoom controls, keyboard shortcuts, wheel/pinch zoom, and click-and-drag panning.
 
@@ -26,14 +26,14 @@ Made by **Monomind**. Free and open source.
   - Drag anywhere to pan (at any zoom level)
   - Scroll wheel or trackpad pinch to zoom toward the cursor
   - Double-click inside the lightbox to toggle between Fit and 2× zoom
-- **Built-in Zinc theme (togglable):** Includes a Zinc Light / Zinc Dark Mermaid palette (ported from [beautiful-mermaid](https://github.com/lukilabs/beautiful-mermaid)) for both inline and lightbox diagrams, covering both classic Mermaid SVGs and Obsidian 1.16+ Pele diagrams. Toggle it anytime in **Settings → Mermaid View by Monomind**.
+- **Built-in Zinc theme (togglable):** Includes a Zinc Light / Zinc Dark Mermaid palette (ported from [beautiful-mermaid](https://github.com/lukilabs/beautiful-mermaid)) for both inline and lightbox diagrams, covering both classic Mermaid SVGs and Obsidian 1.16+ Pele diagrams. Toggle it anytime in **Settings → Mermaid Lightbox**.
 
 ## Installation
 
 ### Manual / Local
 1. Create `.obsidian/plugins/mermaid-lightbox/` inside your Obsidian vault.
 2. Copy `manifest.json`, `main.js`, and `styles.css` into that folder.
-3. Reload plugins and enable **Mermaid View by Monomind** in **Settings → Community plugins**.
+3. Reload plugins and enable **Mermaid Lightbox** in **Settings → Community plugins**.
 
 ### Via BRAT
 Add `monomind-ai-lab/mermaid-lightbox` in the BRAT plugin settings.
