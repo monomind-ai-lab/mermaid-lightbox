@@ -1,3 +1,5 @@
+![Mermaid View by Monomind — See the whole diagram.](assets/cover.jpg)
+
 # Mermaid View by Monomind
 
 A lightweight, zero-dependency Obsidian plugin that opens any Mermaid diagram in an interactive lightbox with zoom controls, keyboard shortcuts, wheel/pinch zoom, and click-and-drag panning.
