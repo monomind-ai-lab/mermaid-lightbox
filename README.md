@@ -1,4 +1,4 @@
-![Mermaid Lightbox — See the whole diagram.](assets/cover.jpg)
+![Mermaid Lightbox — See the whole diagram.](assets/cover.png)
 
 # Mermaid Lightbox
 
@@ -47,3 +47,39 @@ If you build on this project, please also name Monomind and link to this reposit
 ## Thanks
 
 To [beautiful-mermaid](https://github.com/lukilabs/beautiful-mermaid) by lukilabs for the Zinc Light / Zinc Dark Mermaid color palette ported into the optional built-in theme.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
