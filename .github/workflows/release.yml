@@ -29,7 +29,7 @@ jobs:
       - name: Verify tag, manifest, and artifacts
         id: version
         run: |
-          if ! [[ "$GITHUB_REF_NAME" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+          if ! [[ "$GITHUB_REF_NAME" =~ ^[0-9]+.[0-9]+.[0-9]+$ ]]; then
             echo "::error::Tag '$GITHUB_REF_NAME' must follow x.y.z semver without a 'v' prefix."
             exit 1
           fi
@@ -69,8 +69,79 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.version.outputs.version }}
         run: |
+          if gh release view "$VERSION" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release $VERSION already exists; leaving the existing release and its assets untouched."
+            exit 0
+          fi
           gh release create "$VERSION" main.js manifest.json styles.css \
             --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" \
             --title "$VERSION" \
             --generate-notes
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
