@@ -24,7 +24,7 @@ Made by **Monomind**. Free and open source.
   - Drag anywhere to pan (at any zoom level)
   - Scroll wheel or trackpad pinch to zoom toward the cursor
   - Double-click inside the lightbox to toggle between Fit and 2× zoom
-- **Theme-friendly:** Keeps the `.mermaid` wrapper class inside the lightbox so custom Mermaid CSS snippets (such as Zinc Dark/Light themes) render identically.
+- **Built-in Zinc theme (togglable):** Includes a Zinc Light / Zinc Dark Mermaid palette (ported from [beautiful-mermaid](https://github.com/lukilabs/beautiful-mermaid)) for both inline and lightbox diagrams, covering both classic Mermaid SVGs and Obsidian 1.16+ Pele diagrams. Toggle it anytime in **Settings → Mermaid View by Monomind**.
 
 ## Installation
 
@@ -41,3 +41,7 @@ Add `monomind-ai-lab/mermaid-lightbox` in the BRAT plugin settings.
 Copyright © 2026 Monomind. Licensed under the [GNU General Public License, version 3](LICENSE), with one additional term under section 7(b), set out in [NOTICE](NOTICE): copies and modified versions must keep the credit to Monomind in their legal notices.
 
 If you build on this project, please also name Monomind and link to this repository in your README or on your website. This is a request, not a license condition.
+
+## Thanks
+
+To [beautiful-mermaid](https://github.com/lukilabs/beautiful-mermaid) by lukilabs for the Zinc Light / Zinc Dark Mermaid color palette ported into the optional built-in theme.

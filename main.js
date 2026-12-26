@@ -4,6 +4,10 @@
 
 const { Plugin, Modal, PluginSettingTab, Setting, setIcon } = require("obsidian");
 
+const DEFAULT_SETTINGS = {
+  zincTheme: true,
+};
+
 const MIN_SCALE = 0.1;
 const MAX_SCALE = 10;
 const ZOOM_STEP = 1.25;
@@ -413,6 +417,20 @@ class MermaidLightboxSettingTab extends PluginSettingTab {
     const { containerEl } = this;
     containerEl.empty();
 
+    new Setting(containerEl).setName("Appearance").setHeading();
+    new Setting(containerEl)
+      .setName("Zinc theme for Mermaid diagrams")
+      .setDesc(
+        "Apply the built-in Zinc Light / Zinc Dark palette (ported from lukilabs/beautiful-mermaid) to inline and lightbox Mermaid diagrams."
+      )
+      .addToggle((toggle) =>
+        toggle.setValue(this.plugin.settings.zincTheme).onChange(async (value) => {
+          this.plugin.settings.zincTheme = value;
+          await this.plugin.saveSettings();
+          this.plugin.applyThemeClass();
+        })
+      );
+
     new Setting(containerEl).setName("Controls").setHeading();
     new Setting(containerEl)
       .setName("Opening the lightbox")
@@ -436,6 +454,9 @@ class MermaidLightboxSettingTab extends PluginSettingTab {
 
 class MermaidViewByMonomindPlugin extends Plugin {
   async onload() {
+    await this.loadSettings();
+    this.applyThemeClass();
+
     this._origViewBoxes = new WeakMap();
     this._activeModal = null;
 
@@ -465,6 +486,7 @@ class MermaidViewByMonomindPlugin extends Plugin {
   }
 
   onunload() {
+    document.body.classList.remove("mm-mlb-theme-zinc");
     if (this._activeModal) {
       this._activeModal.close();
       this._activeModal = null;
@@ -473,6 +495,18 @@ class MermaidViewByMonomindPlugin extends Plugin {
     document.querySelectorAll(".mm-mlb-enhanced").forEach((el) => {
       el.classList.remove("mm-mlb-enhanced");
     });
+  }
+
+  async loadSettings() {
+    this.settings = Object.assign({}, DEFAULT_SETTINGS, await this.loadData());
+  }
+
+  async saveSettings() {
+    await this.saveData(this.settings);
+  }
+
+  applyThemeClass() {
+    document.body.classList.toggle("mm-mlb-theme-zinc", Boolean(this.settings.zincTheme));
   }
 
   _scanContainer(root) {

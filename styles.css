@@ -232,3 +232,437 @@ body.theme-light .modal.mm-mlb-modal {
   user-select: none;
   z-index: 4;
 }
+
+/* ============================================================
+ * BUILT-IN ZINC THEME FOR MERMAID DIAGRAMS
+ * Ported from https://github.com/lukilabs/beautiful-mermaid
+ * Zinc Light for light mode, Zinc Dark for dark mode.
+ * Toggled via body.mm-mlb-theme-zinc (enabled by default).
+ * ============================================================ */
+
+/* ZINC DARK (bg: #18181b, fg: #e4e4e7) */
+body.mm-mlb-theme-zinc.theme-dark .mermaid {
+  --_bg:           #18181b;
+  --_text:         #e4e4e7;
+  --_text-sec:     #929295;
+  --_text-muted:   #6a6a6d;
+  --_line:         #7e7e81;
+  --_arrow:        #c5c5c8;
+  --_node-fill:    #1e1e21;
+  --_node-stroke:  #414144;
+  --_group-fill:   #18181b;
+  --_group-hdr:    #222225;
+  --_inner-stroke: #303033;
+  --_key-badge:    #2c2c2f;
+
+  /* Obsidian 1.16+ Pele renderer tokens */
+  --pele-bg:          #18181b;
+  --pele-fg:          #e4e4e7;
+  --pele-muted:       #929295;
+  --pele-line:        #7e7e81;
+  --pele-surface:     #1e1e21;
+  --pele-surface-alt: #222225;
+  --pele-border:      #414144;
+}
+
+/* ZINC LIGHT (bg: #fafafa, fg: #18181b) */
+body.mm-mlb-theme-zinc.theme-light .mermaid {
+  --_bg:           #fafafa;
+  --_text:         #18181b;
+  --_text-sec:     #727274;
+  --_text-muted:   #a0a0a1;
+  --_line:         #89898b;
+  --_arrow:        #3a3a3c;
+  --_node-fill:    #f3f3f3;
+  --_node-stroke:  #cdcdcd;
+  --_group-fill:   #fafafa;
+  --_group-hdr:    #efefef;
+  --_inner-stroke: #dfdfdf;
+  --_key-badge:    #e3e3e4;
+
+  /* Obsidian 1.16+ Pele renderer tokens */
+  --pele-bg:          #fafafa;
+  --pele-fg:          #18181b;
+  --pele-muted:       #727274;
+  --pele-line:        #89898b;
+  --pele-surface:     #f3f3f3;
+  --pele-surface-alt: #efefef;
+  --pele-border:      #cdcdcd;
+}
+
+/* Disable Obsidian's dark-mode invert filter on Mermaid SVGs */
+body.mm-mlb-theme-zinc.theme-dark .mermaid > svg,
+body.mm-mlb-theme-zinc.theme-dark .mermaid svg {
+  filter: none !important;
+}
+
+/* SVG background */
+body.mm-mlb-theme-zinc .mermaid svg,
+body.mm-mlb-theme-zinc .mermaid svg[id] {
+  background-color: var(--_bg) !important;
+}
+
+/* Flowchart */
+body.mm-mlb-theme-zinc .mermaid svg .node rect,
+body.mm-mlb-theme-zinc .mermaid svg .node circle,
+body.mm-mlb-theme-zinc .mermaid svg .node ellipse,
+body.mm-mlb-theme-zinc .mermaid svg .node polygon,
+body.mm-mlb-theme-zinc .mermaid svg .node path,
+body.mm-mlb-theme-zinc .mermaid svg [class*="node"] rect,
+body.mm-mlb-theme-zinc .mermaid svg [class*="node"] circle,
+body.mm-mlb-theme-zinc .mermaid svg [class*="node"] polygon {
+  fill: var(--_node-fill) !important;
+  stroke: var(--_node-stroke) !important;
+}
+
+body.mm-mlb-theme-zinc .mermaid svg .node .label,
+body.mm-mlb-theme-zinc .mermaid svg .nodeLabel,
+body.mm-mlb-theme-zinc .mermaid svg .node foreignObject div,
+body.mm-mlb-theme-zinc .mermaid svg [class*="nodeLabel"] {
+  color: var(--_text) !important;
+  fill: var(--_text) !important;
+}
+
+/* Edges */
+body.mm-mlb-theme-zinc .mermaid svg .edgePath .path,
+body.mm-mlb-theme-zinc .mermaid svg .flowchart-link,
+body.mm-mlb-theme-zinc .mermaid svg path.flowchart-link {
+  stroke: var(--_line) !important;
+  fill: none !important;
+}
+
+body.mm-mlb-theme-zinc .mermaid svg .edgePath marker path,
+body.mm-mlb-theme-zinc .mermaid svg marker path,
+body.mm-mlb-theme-zinc .mermaid svg marker[id] path {
+  fill: var(--_arrow) !important;
+  stroke: var(--_arrow) !important;
+}
+
+body.mm-mlb-theme-zinc .mermaid svg .edgeLabel,
+body.mm-mlb-theme-zinc .mermaid svg .edgeLabel rect,
+body.mm-mlb-theme-zinc .mermaid svg .edgeLabel span,
+body.mm-mlb-theme-zinc .mermaid svg .edgeLabel foreignObject div {
+  color: var(--_text-sec) !important;
+  fill: var(--_bg) !important;
+  background-color: var(--_bg) !important;
+}
+
+/* Subgraphs / clusters */
+body.mm-mlb-theme-zinc .mermaid svg .cluster rect,
+body.mm-mlb-theme-zinc .mermaid svg g.cluster rect {
+  fill: var(--_group-fill) !important;
+  stroke: var(--_node-stroke) !important;
+}
+
+body.mm-mlb-theme-zinc .mermaid svg .cluster-label .nodeLabel,
+body.mm-mlb-theme-zinc .mermaid svg .cluster span {
+  color: var(--_text-muted) !important;
+  fill: var(--_text-muted) !important;
+}
+
+/* Sequence diagram */
+body.mm-mlb-theme-zinc .mermaid svg .actor,
+body.mm-mlb-theme-zinc .mermaid svg rect.actor {
+  fill: var(--_node-fill) !important;
+  stroke: var(--_node-stroke) !important;
+}
+
+body.mm-mlb-theme-zinc .mermaid svg text.actor > tspan {
+  fill: var(--_text) !important;
+}
+
+body.mm-mlb-theme-zinc .mermaid svg .messageLine0,
+body.mm-mlb-theme-zinc .mermaid svg .messageLine1 {
+  stroke: var(--_line) !important;
+}
+
+body.mm-mlb-theme-zinc .mermaid svg .messageText {
+  fill: var(--_text-sec) !important;
+}
+
+body.mm-mlb-theme-zinc .mermaid svg .activation0,
+body.mm-mlb-theme-zinc .mermaid svg .activation1,
+body.mm-mlb-theme-zinc .mermaid svg .activation2 {
+  fill: var(--_node-fill) !important;
+  stroke: var(--_node-stroke) !important;
+}
+
+body.mm-mlb-theme-zinc .mermaid svg .note {
+  fill: var(--_key-badge) !important;
+  stroke: var(--_inner-stroke) !important;
+}
+
+body.mm-mlb-theme-zinc .mermaid svg .noteText {
+  fill: var(--_text-sec) !important;
+}
+
+body.mm-mlb-theme-zinc .mermaid svg .loopLine {
+  stroke: var(--_node-stroke) !important;
+}
+
+body.mm-mlb-theme-zinc .mermaid svg .loopText,
+body.mm-mlb-theme-zinc .mermaid svg .loopText > tspan {
+  fill: var(--_text-muted) !important;
+}
+
+body.mm-mlb-theme-zinc .mermaid svg line[id*="actor"] {
+  stroke: var(--_inner-stroke) !important;
+}
+
+/* State diagram */
+body.mm-mlb-theme-zinc .mermaid svg .statediagram-state rect.basic {
+  fill: var(--_node-fill) !important;
+  stroke: var(--_node-stroke) !important;
+}
+
+body.mm-mlb-theme-zinc .mermaid svg .state-title {
+  fill: var(--_text) !important;
+}
+
+body.mm-mlb-theme-zinc .mermaid svg .stateLabel .nodeLabel {
+  color: var(--_text-sec) !important;
+  fill: var(--_text-sec) !important;
+}
+
+body.mm-mlb-theme-zinc .mermaid svg .statediagram-cluster rect {
+  fill: var(--_group-fill) !important;
+  stroke: var(--_node-stroke) !important;
+}
+
+body.mm-mlb-theme-zinc .mermaid svg g.stateGroup line {
+  stroke: var(--_inner-stroke) !important;
+}
+
+body.mm-mlb-theme-zinc .mermaid svg .start-state,
+body.mm-mlb-theme-zinc .mermaid svg .end-state-outer {
+  fill: var(--_arrow) !important;
+}
+
+body.mm-mlb-theme-zinc .mermaid svg .end-state-inner {
+  fill: var(--_bg) !important;
+}
+
+body.mm-mlb-theme-zinc .mermaid svg .transition {
+  stroke: var(--_line) !important;
+}
+
+/* Class diagram */
+body.mm-mlb-theme-zinc .mermaid svg .classGroup rect {
+  fill: var(--_node-fill) !important;
+  stroke: var(--_node-stroke) !important;
+}
+
+body.mm-mlb-theme-zinc .mermaid svg .classGroup text,
+body.mm-mlb-theme-zinc .mermaid svg .classLabel .label {
+  fill: var(--_text) !important;
+}
+
+body.mm-mlb-theme-zinc .mermaid svg .classGroup line {
+  stroke: var(--_inner-stroke) !important;
+}
+
+body.mm-mlb-theme-zinc .mermaid svg .relation {
+  stroke: var(--_line) !important;
+}
+
+body.mm-mlb-theme-zinc .mermaid svg .cardinality text,
+body.mm-mlb-theme-zinc .mermaid svg defs marker path {
+  fill: var(--_arrow) !important;
+  stroke: var(--_arrow) !important;
+}
+
+/* ER diagram */
+body.mm-mlb-theme-zinc .mermaid svg .er.entityBox {
+  fill: var(--_node-fill) !important;
+  stroke: var(--_node-stroke) !important;
+}
+
+body.mm-mlb-theme-zinc .mermaid svg .er.entityLabel {
+  fill: var(--_text) !important;
+}
+
+body.mm-mlb-theme-zinc .mermaid svg .er.attributeBoxEven,
+body.mm-mlb-theme-zinc .mermaid svg .er.attributeBoxOdd {
+  fill: var(--_node-fill) !important;
+  stroke: var(--_inner-stroke) !important;
+}
+
+body.mm-mlb-theme-zinc .mermaid svg .er.relationshipLine {
+  stroke: var(--_line) !important;
+}
+
+body.mm-mlb-theme-zinc .mermaid svg .er.relationshipLabel {
+  fill: var(--_text-sec) !important;
+}
+
+/* Gantt chart */
+body.mm-mlb-theme-zinc .mermaid svg .grid .tick line {
+  stroke: var(--_inner-stroke) !important;
+}
+
+body.mm-mlb-theme-zinc .mermaid svg .grid .tick text {
+  fill: var(--_text-muted) !important;
+}
+
+body.mm-mlb-theme-zinc .mermaid svg .section {
+  fill: var(--_node-fill) !important;
+  stroke: var(--_node-stroke) !important;
+}
+
+body.mm-mlb-theme-zinc .mermaid svg .task {
+  fill: var(--_node-fill) !important;
+  stroke: var(--_node-stroke) !important;
+}
+
+body.mm-mlb-theme-zinc .mermaid svg .taskText {
+  fill: var(--_text) !important;
+}
+
+body.mm-mlb-theme-zinc .mermaid svg .taskTextOutsideRight,
+body.mm-mlb-theme-zinc .mermaid svg .taskTextOutsideLeft {
+  fill: var(--_text-sec) !important;
+}
+
+body.mm-mlb-theme-zinc .mermaid svg .sectionTitle {
+  fill: var(--_text) !important;
+}
+
+/* Pie chart */
+body.mm-mlb-theme-zinc .mermaid svg .pieTitleText {
+  fill: var(--_text) !important;
+}
+
+body.mm-mlb-theme-zinc .mermaid svg .slice {
+  stroke: var(--_bg) !important;
+}
+
+body.mm-mlb-theme-zinc .mermaid svg .legend text {
+  fill: var(--_text-sec) !important;
+}
+
+/* Timeline */
+body.mm-mlb-theme-zinc .mermaid svg .lineWrapper line {
+  stroke: var(--_line) !important;
+}
+
+body.mm-mlb-theme-zinc .mermaid svg .timeline-arrow,
+body.mm-mlb-theme-zinc .mermaid svg .lineWrapper marker path {
+  fill: var(--_arrow) !important;
+  stroke: var(--_arrow) !important;
+}
+
+body.mm-mlb-theme-zinc .mermaid svg [class*="section-"] line {
+  stroke: var(--_line) !important;
+}
+
+body.mm-mlb-theme-zinc .mermaid svg .edge {
+  stroke: var(--_line) !important;
+  fill: none !important;
+}
+
+/* Mindmap */
+body.mm-mlb-theme-zinc .mermaid svg .mindmap-node-label {
+  fill: var(--_text) !important;
+}
+
+body.mm-mlb-theme-zinc .mermaid svg .section-root rect,
+body.mm-mlb-theme-zinc .mermaid svg .section-root path,
+body.mm-mlb-theme-zinc .mermaid svg .section-root circle,
+body.mm-mlb-theme-zinc .mermaid svg .section-root polygon {
+  fill: var(--_node-fill) !important;
+  stroke: var(--_node-stroke) !important;
+}
+
+body.mm-mlb-theme-zinc .mermaid svg .section-root text {
+  fill: var(--_text) !important;
+}
+
+/* User journey */
+body.mm-mlb-theme-zinc .mermaid svg .journey-section .mouth {
+  stroke: var(--_text-muted) !important;
+}
+
+body.mm-mlb-theme-zinc .mermaid svg .journey-section .face {
+  fill: var(--_node-fill) !important;
+  stroke: var(--_node-stroke) !important;
+}
+
+body.mm-mlb-theme-zinc .mermaid svg .journey-section .label,
+body.mm-mlb-theme-zinc .mermaid svg .journey-section text {
+  fill: var(--_text) !important;
+}
+
+/* Requirement diagram */
+body.mm-mlb-theme-zinc .mermaid svg .reqBox {
+  fill: var(--_node-fill) !important;
+  stroke: var(--_node-stroke) !important;
+}
+
+body.mm-mlb-theme-zinc .mermaid svg .reqTitle,
+body.mm-mlb-theme-zinc .mermaid svg .reqLabel {
+  fill: var(--_text) !important;
+}
+
+body.mm-mlb-theme-zinc .mermaid svg .reqLabelBox {
+  fill: var(--_key-badge) !important;
+}
+
+body.mm-mlb-theme-zinc .mermaid svg .req-title-line {
+  stroke: var(--_inner-stroke) !important;
+}
+
+body.mm-mlb-theme-zinc .mermaid svg .relationshipLine {
+  stroke: var(--_line) !important;
+}
+
+body.mm-mlb-theme-zinc .mermaid svg .relationshipLabel {
+  fill: var(--_text-sec) !important;
+}
+
+/* Git graph */
+body.mm-mlb-theme-zinc .mermaid svg .gitTitleText {
+  fill: var(--_text) !important;
+}
+
+body.mm-mlb-theme-zinc .mermaid svg .commit-id,
+body.mm-mlb-theme-zinc .mermaid svg .commit-msg,
+body.mm-mlb-theme-zinc .mermaid svg .branch-label {
+  fill: var(--_text) !important;
+}
+
+body.mm-mlb-theme-zinc .mermaid svg .commit-label {
+  fill: var(--_text-sec) !important;
+}
+
+body.mm-mlb-theme-zinc .mermaid svg .arrow {
+  stroke: var(--_line) !important;
+}
+
+body.mm-mlb-theme-zinc .mermaid svg .branch {
+  stroke: var(--_node-stroke) !important;
+}
+
+/* General text fallback */
+body.mm-mlb-theme-zinc .mermaid svg text {
+  fill: var(--_text) !important;
+}
+
+body.mm-mlb-theme-zinc .mermaid svg .label text {
+  fill: var(--_text) !important;
+}
+
+body.mm-mlb-theme-zinc .mermaid svg .titleText {
+  fill: var(--_text) !important;
+}
+
+body.mm-mlb-theme-zinc .mermaid svg .descriptionText {
+  fill: var(--_text-sec) !important;
+}
+
+/* Timeline / Mindmap — keep text dark inside colored pastel section boxes */
+body.mm-mlb-theme-zinc .mermaid svg [class*="section-"] text,
+body.mm-mlb-theme-zinc .mermaid svg [class*="section-"] span,
+body.mm-mlb-theme-zinc .mermaid svg [class*="section-"] foreignObject div {
+  fill: #18181b !important;
+  color: #18181b !important;
+}
