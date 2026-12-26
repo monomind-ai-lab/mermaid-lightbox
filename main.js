@@ -481,6 +481,19 @@ class MermaidViewByMonomindPlugin extends Plugin {
     this._observer.observe(document.body, { childList: true, subtree: true });
     this.register(() => this._observer.disconnect());
 
+    // Delegated double-click handler so listeners are cleaned up automatically on unload
+    this.registerDomEvent(document, "dblclick", (e) => {
+      const target = e.target;
+      if (!(target instanceof Element)) return;
+      if (target.closest(".mm-mlb-modal")) return;
+      if (target.closest("button, a, .pele-zoom, .mermaid-toolbar")) return;
+      const mermaidEl = target.closest(".mermaid");
+      if (!mermaidEl) return;
+      e.preventDefault();
+      e.stopPropagation();
+      this._openLightbox(mermaidEl);
+    });
+
     // Enhance any Mermaid diagrams already mounted in open panes
     this._scanContainer(document.body);
   }
@@ -554,14 +567,6 @@ class MermaidViewByMonomindPlugin extends Plugin {
     });
 
     mermaidEl.appendChild(expandBtn);
-
-    // Double-click anywhere on the diagram (outside buttons/links) opens lightbox
-    mermaidEl.addEventListener("dblclick", (e) => {
-      if (e.target.closest("button, a, .pele-zoom, .mermaid-toolbar")) return;
-      e.preventDefault();
-      e.stopPropagation();
-      this._openLightbox(mermaidEl);
-    });
   }
 
   _openLightbox(mermaidEl) {
